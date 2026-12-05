@@ -1,5 +1,9 @@
 # orderflow-lab
 
+[![tests](https://github.com/KanykeiAn/orderflow-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/KanykeiAn/orderflow-lab/actions/workflows/tests.yml)
+![python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 **Real-time order-flow research on crypto limit order books: from raw websocket data to a live paper-trading signal, with the statistics to tell a real edge from noise.**
 
 > Research question: *How much short-horizon predictability does order-flow imbalance carry for the mid-price of a liquid crypto pair, how fast does it decay, and does any of it survive spread, fees and latency for a taker?*
