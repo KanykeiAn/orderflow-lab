@@ -56,6 +56,13 @@ def test_stream_rows_sync_and_trade_flow(monkeypatch):
         "lastUpdateId": 100, "bids": [["10.0", "1"], ["9.9", "1"]], "asks": [["10.1", "1"], ["10.2", "1"]],
     })
 
+    # Run the "REST call" inline instead of in a worker thread, so the test does not
+    # depend on how fast the OS starts threads (slow on Windows -> flaky timeout).
+    async def inline_to_thread(func, *args, **kwargs):
+        return func(*args, **kwargs)
+
+    monkeypatch.setattr(stream.asyncio, "to_thread", inline_to_thread)
+
     async def collect():
         rows = []
         async for r in stream.stream_rows(VENUES["binanceus"], "BTCUSDT", depth=2):
